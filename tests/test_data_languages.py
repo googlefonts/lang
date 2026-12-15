@@ -361,3 +361,20 @@ def test_sample_texts_no_double_encoding(lang_code):
         assert (
             "\\\\" not in sample
         ), f"Doubly encoded backslash in {field.name} {lang_code}"
+
+
+def test_no_sentinel_region_xx():
+    """Test that no languages have the sentinel region 'XX' marker.
+
+    The 'XX' region code is used as a placeholder during protobuf generation
+    to flag languages that need region information reviewed before committing.
+    This test ensures all languages have proper regions defined.
+    """
+    languages_with_xx = []
+    for lang_code, lang in LANGUAGES.items():
+        if "XX" in lang.region:
+            languages_with_xx.append(lang_code)
+
+    assert (
+        not languages_with_xx
+    ), f"Found languages with sentinel region 'XX': {', '.join(languages_with_xx)}"
