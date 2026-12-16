@@ -1,0 +1,18 @@
+id: "apc_Arab"
+language: "apc"
+script: "Arab"
+name: "Levantine Arabic"
+region: "SY"
+region: "LB"
+region: "PS"
+region: "IL"
+region: "TR"
+exemplar_chars {
+  base: "ء آ أ ؤ إ ئ ا ب ة ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ى ي"
+  auxiliary: "ـ\u200C\u200D\u200E\u200F پ چ ژ ڜ ڢ ڤ ڥ ٯ ڧ ڨ ک گ ی"
+  marks: "◌ً ◌ٌ ◌ٍ ◌َ ◌ُ ◌ِ ◌ّ ◌ْ ◌ٰ"
+  numerals: "\u061C\u200E \- ‑ , ٫ ٬ . % ٪ ‰ ؉ + 0٠ 1١ 2٢ 3٣ 4٤ 5٥ 6٦ 7٧ 8٨ 9٩"
+  punctuation: "\- ‐‑ – — ، ؛ \: ! ؟ . … ' \" « » ( ) \[ \] \&"
+  index: "ا ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي"
+}
+source: "https://github.com/unicode-org/cldr/blob/main/common/main/apc.xml"

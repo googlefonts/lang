@@ -1,0 +1,10 @@
+id: "kaa_Latn"
+language: "kaa"
+script: "Latn"
+name: "Kara-Kalpak (Latin)"
+autonym: "Qaraqalpaq"
+region: "UZ"
+exemplar_chars {
+  base: "A Á B C D E F G Ǵ H I Í J K L M N Ń O Ó P Q R S T U Ú V W X Y Z {CH} {SH} a á b c d e f g ǵ h i ı j k l m n ń o ó p q r s t u ú v w x y z {ch} {sh}"
+}
+source: "https://github.com/unicode-org/cldr/blob/main/common/main/kaa_Latn.xml"
