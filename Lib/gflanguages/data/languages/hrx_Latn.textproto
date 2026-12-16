@@ -1,0 +1,10 @@
+id: "hrx_Latn"
+language: "hrx"
+script: "Latn"
+name: "Hunsrik"
+region: "BR"
+population: 3000000
+exemplar_chars {
+  base: "a ä b c d e ë f g h i ï j k l m n o p q r s t u ü v w x z"
+}
+source: "https://github.com/unicode-org/cldr/blob/main/common/main/hrx.xml"

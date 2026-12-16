@@ -1,0 +1,12 @@
+id: "kok_Latn"
+language: "kok"
+script: "Latn"
+name: "Konkani (Latin)"
+population: 4906533
+region: "IN"
+exemplar_chars {
+  base: "a ã b c ç d e ê ẽ f g h i ĩ j k l m n ñ o ô õ ø p q r s t u v w x y z"
+  auxiliary: "á à ă â å ä ā æ é è ĕ ë ē í ì ĭ î ï ī ó ò ŏ ö ō œ ú ù ŭ û ü ū ÿ"
+  punctuation: "- ‐ ‑ – — , ; : ! ? . … ' ‘ ’ \" “ ” « » ( ) [ ] § @ * / & # † ‡ ′ ″"
+}
+source: "https://github.com/unicode-org/cldr/blob/main/common/main/kok_Latn.xml"

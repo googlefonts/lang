@@ -1,0 +1,12 @@
+id: "kxv_Telu"
+language: "kxv"
+script: "Telu"
+name: "Kuvi (Telugu)"
+region: "IN"
+exemplar_chars {
+  base: "ఁ ం ః అ ఆ ఇ ఈ ఉ ఊ ఎ ఏ ఒ ఓ క గ చ జ ఞ ట డ {డ఼} ణ త ద న ప బ మ య ర ల వ స హ"
+  marks: "◌ి ◌ీ ◌ె ◌ే ◌ొ ◌ో ◌్  ా  ు  ూ"
+  numerals: "- ‑ , . % ‰ + 0 ౧ ౨ ౩ ౪ ౫ ౬ ౭ ౮ ౯"
+  punctuation: "- ‐‑ – — , ; : ! ? . … ' ‘ ’ \" “ ” ( ) [ ] § @ * / & # † ‡ ′ ″"
+}
+source: "https://github.com/unicode-org/cldr/blob/main/common/main/kxv_Telu.xml"

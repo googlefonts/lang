@@ -1,0 +1,12 @@
+id: "oka_Latn"
+language: "oka"
+script: "Latn"
+name: "Okanagan"
+region: "CA"
+population: 240
+exemplar_chars {
+  base: "a á {aˤ} {áˤ} c {c̓} č ə ɣ h i í ɪ {ɪ́} k {k̓} {kʷ} {k̓ʷ} l {l̓} ɬ {ƛ̓} m {m̓} n {n̓} p {p̓} q {q̓} {qʷ} {q̓ʷ} r s t {t̓} u ú w {w̓} x {x̌} {xʷ} {x̌ʷ} y {y̓} ʔ ʕ {ʕ̓} {ʕʷ} {ʕ̓ʷ}"
+  auxiliary: "b d e f g j o v z"
+  punctuation: "- ‑ , ; : ! ? . ' ‘ ’ \" “ ” ( ) [ ] @ * / & #"
+}
+source: "https://github.com/unicode-org/cldr/blob/main/common/main/oka.xml"

@@ -225,7 +225,7 @@ def test_exemplars_are_in_script(lang_code):
                     out_of_script[chars] = char_script
                     break
     assert not out_of_script, (
-        f"{lang_code} exemplars contained out-of-script characters"
+        f"{lang_code} exemplars contained out-of-script characters (not {script_name})"
         f": {', '.join(out_of_script.keys())}"
         f" from scripts {', '.join(set(out_of_script.values()))}"
     )
