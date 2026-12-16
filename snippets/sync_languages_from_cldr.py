@@ -194,83 +194,83 @@ def get_existing_languages() -> Set[Tuple[str, str]]:
 
 def process_exemplar_base(base_exemplars: str) -> Dict[str, str]:
     """Process base exemplars to extract standalone combining marks.
-    
+
     Moves Mn (Mark, Nonspacing) characters that are not preceded by a letter
     to the marks field, with a dotted circle prefix. Ensures characters in the
     base field are separated by spaces.
-    
+
     Returns a dict with 'base' and optionally 'marks' keys.
     """
     import unicodedata
-    
+
     # Remove brackets if present
-    if base_exemplars.startswith('[') and base_exemplars.endswith(']'):
+    if base_exemplars.startswith("[") and base_exemplars.endswith("]"):
         base_exemplars = base_exemplars[1:-1]
-    
+
     # Parse the exemplar string character by character, handling {...} sequences
     result_chars = []
     marks = []
     i = 0
-    
+
     while i < len(base_exemplars):
         char = base_exemplars[i]
-        
+
         # Handle {...} sequences (multi-char combinations)
-        if char == '{':
-            end = base_exemplars.find('}', i)
+        if char == "{":
+            end = base_exemplars.find("}", i)
             if end != -1:
-                sequence = base_exemplars[i:end+1]
+                sequence = base_exemplars[i : end + 1]
                 result_chars.append(sequence)
                 i = end + 1
                 continue
-        
+
         # Skip spaces in input
-        if char == ' ':
+        if char == " ":
             i += 1
             continue
-        
+
         # Check if this is a combining mark (Mn category)
         try:
             category = unicodedata.category(char)
-            if category == 'Mn':
+            if category == "Mn":
                 # This is a combining mark - check if previous char was a letter
                 has_preceding_letter = False
                 if result_chars:
                     prev_item = result_chars[-1]
                     # Get the last character from previous item
-                    if prev_item.startswith('{'):
+                    if prev_item.startswith("{"):
                         # It's a sequence, skip for now - keep it in base
                         result_chars.append(char)
                         i += 1
                         continue
                     else:
                         try:
-                            prev_char = prev_item[-1] if prev_item else ''
+                            prev_char = prev_item[-1] if prev_item else ""
                             if prev_char:
                                 prev_category = unicodedata.category(prev_char)
-                                has_preceding_letter = prev_category.startswith('L')
+                                has_preceding_letter = prev_category.startswith("L")
                         except:
                             pass
-                
+
                 if not has_preceding_letter:
                     # This is a standalone combining mark - move to marks with dotted circle
-                    marks.append(f"\u25CC{char}")  # Dotted circle + mark
+                    marks.append(f"\u25cc{char}")  # Dotted circle + mark
                     i += 1
                     continue
-            
+
             result_chars.append(char)
         except:
             result_chars.append(char)
-        
+
         i += 1
-    
+
     # Join base characters with spaces
-    base_str = ' '.join(result_chars).strip()
-    result = {'base': base_str}
-    
+    base_str = " ".join(result_chars).strip()
+    result = {"base": base_str}
+
     if marks:
-        result['marks'] = ' '.join(marks)
-    
+        result["marks"] = " ".join(marks)
+
     return result
 
 
@@ -293,15 +293,15 @@ def create_language_proto(
     ]
 
     # Process base exemplars to extract standalone marks
-    if exemplars and 'base' in exemplars:
-        processed = process_exemplar_base(exemplars['base'])
-        exemplars['base'] = processed['base']
-        if 'marks' in processed:
+    if exemplars and "base" in exemplars:
+        processed = process_exemplar_base(exemplars["base"])
+        exemplars["base"] = processed["base"]
+        if "marks" in processed:
             # Merge with existing marks or create new
-            if 'marks' in exemplars:
-                exemplars['marks'] = processed['marks'] + ' ' + exemplars['marks']
+            if "marks" in exemplars:
+                exemplars["marks"] = processed["marks"] + " " + exemplars["marks"]
             else:
-                exemplars['marks'] = processed['marks']
+                exemplars["marks"] = processed["marks"]
 
     # Add exemplar characters
     if exemplars:
